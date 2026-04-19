@@ -22,6 +22,7 @@ import {
 } from '@/lib/icons';
 import { motion, AnimatePresence } from 'framer-motion';
 import CodeApplicationProgress, { type CodeApplicationState } from '@/components/CodeApplicationProgress';
+import { apiUrl } from '@/lib/api-url';
 
 interface SandboxData {
   sandboxId: string;
@@ -141,7 +142,7 @@ export default function AISandboxPage() {
     const initializePage = async () => {
       // Clear old conversation
       try {
-        await fetch('/api/conversation-state', {
+        await fetch(apiUrl('/api/conversation-state'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ action: 'clear-old' })
@@ -285,7 +286,7 @@ export default function AISandboxPage() {
     }
     
     try {
-      const response = await fetch('/api/install-packages', {
+      const response = await fetch(apiUrl('/api/install-packages'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ packages })
@@ -348,7 +349,7 @@ export default function AISandboxPage() {
 
   const checkSandboxStatus = async () => {
     try {
-      const response = await fetch('/api/sandbox-status');
+      const response = await fetch(apiUrl('/api/sandbox-status'));
       const data = await response.json();
       
       if (data.active && data.healthy && data.sandboxData) {
@@ -378,7 +379,7 @@ export default function AISandboxPage() {
     setScreenshotError(null);
     
     try {
-      const response = await fetch('/api/create-ai-sandbox', {
+      const response = await fetch(apiUrl('/api/create-ai-sandbox'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({})
@@ -416,7 +417,7 @@ export default function AISandboxPage() {
         setTimeout(async () => {
           try {
             console.log('[createSandbox] Ensuring Vite server is running...');
-            const restartResponse = await fetch('/api/restart-vite', {
+            const restartResponse = await fetch(apiUrl('/api/restart-vite'), {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' }
             });
@@ -482,7 +483,7 @@ Tip: I automatically detect and install npm packages from your code imports (lik
       }
       
       // Use streaming endpoint for real-time feedback
-      const response = await fetch('/api/apply-ai-code-stream', {
+      const response = await fetch(apiUrl('/api/apply-ai-code-stream'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
@@ -895,7 +896,7 @@ Tip: I automatically detect and install npm packages from your code imports (lik
     if (!sandboxData) return;
     
     try {
-      const response = await fetch('/api/get-sandbox-files', {
+      const response = await fetch(apiUrl('/api/get-sandbox-files'), {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -919,7 +920,7 @@ Tip: I automatically detect and install npm packages from your code imports (lik
     try {
       addChatMessage('Restarting Vite dev server...', 'system');
       
-      const response = await fetch('/api/restart-vite', {
+      const response = await fetch(apiUrl('/api/restart-vite'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' }
       });
@@ -1545,7 +1546,7 @@ Tip: I automatically detect and install npm packages from your code imports (lik
       console.log('[chat] - sandboxId:', fullContext.sandboxId);
       console.log('[chat] - isEdit:', conversationContext.appliedCode.length > 0);
       
-      const response = await fetch('/api/generate-ai-code-stream', {
+      const response = await fetch(apiUrl('/api/generate-ai-code-stream'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1891,7 +1892,7 @@ Tip: I automatically detect and install npm packages from your code imports (lik
     addChatMessage('Creating ZIP file of your Vite app...', 'system');
     
     try {
-      const response = await fetch('/api/create-zip', {
+      const response = await fetch(apiUrl('/api/create-zip'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' }
       });
@@ -2015,7 +2016,7 @@ Tip: I automatically detect and install npm packages from your code imports (lik
     
     try {
       addChatMessage('Scraping website content...', 'system');
-      const scrapeResponse = await fetch('/api/scrape-url-enhanced', {
+      const scrapeResponse = await fetch(apiUrl('/api/scrape-url-enhanced'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url })
@@ -2122,7 +2123,7 @@ Focus on the key sections and content, making it clean and modern while preservi
       // Switch to generation tab when starting
       setActiveTab('generation');
       
-      const aiResponse = await fetch('/api/generate-ai-code-stream', {
+      const aiResponse = await fetch(apiUrl('/api/generate-ai-code-stream'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -2319,7 +2320,7 @@ Focus on the key sections and content, making it clean and modern while preservi
     setIsCapturingScreenshot(true);
     setScreenshotError(null);
     try {
-      const response = await fetch('/api/scrape-screenshot', {
+      const response = await fetch(apiUrl('/api/scrape-screenshot'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url })
@@ -2399,7 +2400,7 @@ Focus on the key sections and content, making it clean and modern while preservi
         
         // Screenshot is already being captured in parallel above
         
-        const scrapeResponse = await fetch('/api/scrape-url-enhanced', {
+        const scrapeResponse = await fetch(apiUrl('/api/scrape-url-enhanced'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ url })
@@ -2480,7 +2481,7 @@ Focus on the key sections and content, making it clean and modern.`;
           lastProcessedPosition: 0
         }));
         
-        const aiResponse = await fetch('/api/generate-ai-code-stream', {
+        const aiResponse = await fetch(apiUrl('/api/generate-ai-code-stream'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ 
